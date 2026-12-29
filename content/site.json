@@ -1,13 +1,24 @@
 {
   "name": "Azizbek Numonjonov",
+
   "handle": "notazizelse",
+
   "domain": "notazizelse.xyz",
+
   "email": "notazizelse@gmail.com",
+
   "part": "AZB-12",
+
   "docnum": "SLAS-AZ12",
-  "date": "OCTOBER 2026",
+
+  "date": "DECEMBER 2026",
+
   "title_long": "PCB Designer and Embedded Engineer With Integrated Teaching and Game-Jam Organising",
-  "description": "Azizbek Numonjonov (notazizelse): PCBs, flight controllers and CanSat electronics from Tashkent, Uzbekistan. Laid out like a datasheet, because that's my world.",
+
+  "description": [
+    "The AZB-12 is a PCB designer and embedded engineer in a single, human-sized package. It was made in Uzbekistan, it's in grade 12 at the Presidential School in Tashkent, and it mostly makes circuit boards: flight controllers, CubeSat electronics, and boards that teach other kids to make circuit boards.",
+    "Hi, that's me, Azizbek ^-^ Everything on this page is true. It's just laid out like a datasheet. Every project has its own page at [project].notazizelse.xyz, like [camp.notazizelse.xyz](slug:camp)."
+  ],
 
   "photo": {
     "src": "C:/Users/admin/Pictures/pfp.jpg",
@@ -19,24 +30,28 @@
   "lcd": [
     ["hi, i'm Azizbek", "notazizelse.xyz"],
     ["i make PCBs", "& flight ctrls"],
-    ["lead EE, Orbita", "CanSat + IREC"],
-    ["Haven Tashkent", "Nov 14-15, free"],
-    ["200 students", "etched PCBs ^-^"],
+    ["Orbita CubeSats", "1st '24 and '25"],
+    ["Haven Tashkent", "16 games shipped"],
+    ["~500 students", "learned PCBs ^-^"],
     ["type something", "i'll show it :)"]
   ],
 
   "features": [
     "Designs PCBs in KiCad, from 2-layer teaching boards to a 4-layer STM32 balloon payload",
-    "Built a drone flight controller from scratch: schematic, PCB and firmware",
-    "Lead electronics engineer for Uzbekistan's national Orbita CanSat and IREC rocketry teams, 2026–27",
-    "Taught 200 students aged 12–17 to design and etch their own PCBs",
+    "Built a crop drone and its STM32 flight controller: 4 board revisions, plus the firmware, CAD and software",
+    "Electronics and software lead of Uzbekistan's Orbita CubeSat team: 1st in 2024 (tied) and 2025, two Best Project 1sts in 2026",
+    "Designed two FTC robots that reached 4 podiums in 3 countries, including 1st in Los Angeles",
+    "Taught about 500 teenagers to design PCBs at three camps in summer 2026",
+    "Lead organiser of Hack Club Haven Tashkent: 120+ people, 16 games, every team shipped",
+    "Hardware lead of Uchqun, a free engineering platform with 2,000 learners",
     "CAD in SolidWorks, Fusion 360 and Blender; sells models on Cults3D",
-    "Organises Hack Club Haven Tashkent, a free game jam for teenagers",
     "Operating languages: Uzbek, English, Russian"
   ],
 
   "applications": [
     {"text": "CubeSat payload computers", "slug": "camp"},
+    {"text": "CubeSats with live snails on board", "slug": "orbita"},
+    {"text": "Dev boards for people starting from zero", "slug": "uchqun"},
     {"text": "Reading aids for dyslexic readers", "slug": "glasses"},
     {"text": "Stratospheric balloon payloads", "slug": "wit"},
     {"text": "Disposable research drones", "slug": "karatefc"},
@@ -45,17 +60,14 @@
     {"text": "SAT vocabulary, out loud", "slug": "vocabio"}
   ],
 
-  "description": [
-    "The AZB-12 is a PCB designer and embedded engineer in a single, human-sized package. It was made in Uzbekistan, it's in grade 12 at Tashkent Presidential School, and it mostly makes circuit boards: flight controllers, CanSat electronics, and boards that teach other kids to make circuit boards.",
-    "Hi, that's me, Azizbek ^-^ Everything on this page is true. It's just laid out like a datasheet. Every project has its own page at [project].notazizelse.xyz, like [camp.notazizelse.xyz](slug:camp)."
+  "device_info": [
+    ["AZB-12", "Human, Tashkent (UZ)", "1 person"]
   ],
 
-  "device_info": [["AZB-12", "Human, Tashkent (UZ)", "1 person"]],
-
   "now": [
-    {"pin": 1, "net": "ORBITA", "title": "Orbita CanSat + IREC", "role": "lead electronics engineer", "slug": "orbita"},
-    {"pin": 2, "net": "HAVEN", "title": "Haven Tashkent", "role": "lead organiser, 14–15 Nov", "slug": "haven"},
-    {"pin": 3, "net": "TTPU", "title": "Turin Polytechnic", "role": "PCB design class, 20 students"},
+    {"pin": 1, "net": "ORBITA", "title": "Orbita CubeSats", "role": "electronics & software lead", "slug": "orbita"},
+    {"pin": 2, "net": "UCHQUN", "title": "Uchqun", "role": "hardware lead, all PCBs", "slug": "uchqun"},
+    {"pin": 3, "net": "TTPU", "title": "Turin Polytechnic", "role": "PCB class, 20 students"},
     {"pin": 4, "net": "FIRST_UZ", "title": "FIRST in Uzbekistan", "role": "sponsors for 50 FTC kits"}
   ],
 
@@ -70,18 +82,19 @@
     {"n": 8, "name": "GND", "type": "P", "url": "", "desc": "Ground. Tashkent, Uzbekistan."},
     {"n": 9, "name": "CAMP", "type": "O", "slug": "camp", "desc": "CAMP v2, the Technocamp teaching board"},
     {"n": 10, "name": "GLASSES", "type": "O", "slug": "glasses", "desc": "Glasses that read a page out loud"},
-    {"n": 11, "name": "HAVEN", "type": "O", "slug": "haven", "desc": "Haven Tashkent game jam"},
+    {"n": 11, "name": "HAVEN", "type": "O", "slug": "haven", "desc": "Haven Tashkent game jam, 14–15 November 2026"},
     {"n": 12, "name": "HUB", "type": "O", "slug": "haven-hub", "desc": "Haven Hub, the team hub"},
     {"n": 13, "name": "BADGES", "type": "O", "slug": "badges", "desc": "Die-cut PCB name badges"},
-    {"n": 14, "name": "ORBITA", "type": "O", "slug": "orbita", "desc": "National CanSat and rocketry teams"},
+    {"n": 14, "name": "ORBITA", "type": "O", "slug": "orbita", "desc": "Uzbekistan's CubeSat team, three seasons"},
     {"n": 15, "name": "WIT", "type": "O", "slug": "wit", "desc": "3U stratospheric balloon payload"},
     {"n": 16, "name": "VCC", "type": "P", "url": "", "desc": "Supply. Nominal: curiosity."}
   ],
 
   "ratings": [
-    ["Students taught at one camp", "200", "Technocamp 2026"],
-    ["Internships before finishing school", "3", "Intelligent Software, Unique Dynamic, NazarX"],
-    ["Flight controllers written from scratch", "1", "About 10 months at Unique Dynamic"],
+    ["Students taught in one summer", "~500", "Three PCB camps, 2026"],
+    ["Jobs and internships before finishing school", "2", "ATOM Smart Solution, IntellectualSoftware"],
+    ["Flight controllers written from scratch", "1", "4 PCB revisions, at ATOM Smart Solution"],
+    ["Countries my tour guests came from", "30", "Free tours of Chorsu and the metro, about 100 visitors"],
     ["First LEGO sumo competitions lost", "1", "Horribly humbled"],
     ["Harry Potter models sold", "0", "Cults3D, smh"],
     ["Prize for winning a drone race", "1 TV", "Digital Generation IT camp, 2024"]
@@ -97,64 +110,81 @@
   ],
 
   "electrical": [
+    ["SAT", "October 2026: Reading and Writing 720, Math 770", "400", "1490", "1600", "points"],
+    ["IELTS", "Overall band, January 2026", "0", "8.0", "9.0", "band"],
     ["AS Mathematics", "Cambridge, June 2026", "", "98", "100", "marks"],
     ["AS Computer Science", "Cambridge, June 2026", "", "86 (A)", "100", "marks"],
     ["AS Physics", "Cambridge, June 2026", "", "85 (A)", "100", "marks"],
-    ["SAT", "June 2026", "400", "1440", "1600", "points"],
-    ["IELTS", "Overall band", "0", "8.0", "9.0", "band"]
+    ["IGCSE Mathematics", "Cambridge, June 2025", "", "A*", "A*", "grade"],
+    ["IGCSE Physics", "Cambridge, June 2025", "", "A*", "A*", "grade"],
+    ["IGCSE History", "Cambridge, June 2025", "", "A", "A*", "grade"],
+    ["IGCSE Economics", "Cambridge, June 2025", "", "B", "A*", "grade"]
   ],
 
   "results": [
-    ["International", "1st place, International AI Robotics Competition, China (team)"],
-    ["International", "Finalist alliance, Sanya FTC off-season, China, picked from the 25th seed (team)"],
+    ["International", "Two 1st places for Best Project, Orbita International Space Tournament, Moscow, 2026 (team)"],
+    ["International", "1st place of 4 nations, Orbita, Moscow, 2025 (team)"],
+    ["International", "1st place of 4 nations, tied, Orbita, Yekaterinburg, 2024 (team)"],
+    ["International", "1st place, International Teenagers AI Robotics Innovation Challenge, Beijing: about 400 teenagers from 21 countries"],
+    ["International", "1st place, USEF Robotics Tournament, Los Angeles, August 2026. FTC Reckless #25444, captain of the winning alliance (I designed the robot)"],
+    ["International", "3rd of 38, FTC off-season event, Chicago, July 2026. Reckless #25444 (I designed the robot)"],
+    ["International", "2nd place, FTC off-season event, Sanya, China, July 2026. NazarX #34241, picked from the 25th seed (I designed the robot)"],
     ["International", "1st qualifying seed and finalist alliance, Almaty Tech Cup XII, FTC (team)"],
     ["International", "9th qualifying seed, Lepsi Fest, FTC (team)"],
-    ["National", "1st place, National Robotics Championship, autonomous sumo"],
+    ["National", "1st place, National Robot Football Championship, 2024, with low-budget robots running on AAA batteries"],
     ["National", "Showed our robotics and CanSat projects to the President of Uzbekistan"],
     ["National", "Member of Uzbekistan's FIRST Global Challenge team"],
     ["National", "1st place, drone racing, Digital Generation IT camp, 2024"],
     ["National", "3rd place, Digital Generation hackathon, 2023"],
     ["Regional", "4th place, regional round of the National Olympiad in Informatics (C++)"],
+    ["School", "3rd of 10 schools, volleyball, Presidential School in Tashkent"],
     ["Course", "CS50P certificate, 2025"]
   ],
 
   "blocks": [
     ["Grade 6", "C++"],
     ["LEGO", "got humbled"],
-    ["Arduino", "national 1st"],
-    ["2025", "STM32 + optics"],
-    ["2025–26", "flight controller"],
-    ["2026", "CubeSat PCBs"],
-    ["2026–27", "Orbita team"]
+    ["2023", "first PCBs"],
+    ["2024", "first CubeSat"],
+    ["2024–26", "crop drone"],
+    ["Summer 2026", "robots + camps"],
+    ["Nov 2026", "ran Haven"]
   ],
 
   "about": [
-    "I got into Tashkent Presidential School in 6th grade and started competitive programming the same year, in C++. My best result was 4th in the regional round of the informatics olympiad.",
-    "Then I found LEGO robotics. My first sumo robot got horribly humbled at its first competition. My biggest LEGO build was a fidget-spinner factory, an actual little assembly line.",
-    "After that I moved to Arduino. I cut sumo and line-follower chassis out of PVC foam board by hand and won 1st place at the national robotics championship. Later I drew the same chassis in Fusion 360 and sold it online as a national champion design ^-^",
-    "In summer 2025 I interned at Intelligent Software, assisting the lead electrical engineer on a laser marksmanship trainer that fires no ammunition. I worked on the beam collimation and the PCB. That's where I met STM32, and that internship changed how I think about engineering more than anything before it.",
-    "My next internship was at Unique Dynamic, an agricultural tech company. Over about ten months I built a flight controller from scratch (schematic, PCB and firmware) for a drone that sprays pesticide evenly over a field. Getting the spread even was the hard part.",
-    "On the side I do CAD. I designed a jet engine in SolidWorks and printed a small version, reverse-engineered a car fender from a 3D scan (got paid about $100 for that one), and sell models on Cults3D. Nobody bought my Harry Potter model, smh.",
-    "With NazarX, an FTC team, I was the CAD engineer for the turret and the compression system that feeds it. I replaced the HD Hex motors with servos and learned what tolerances actually mean. The team got 1st seed at Almaty Tech Cup XII and made the finals there and in Sanya, China. I also led our FIRST Global Challenge team for a season, which was mostly splitting up tasks and keeping seniors who were busy with uni applications on schedule.",
-    "Technocamp 2026 is the biggest thing I've done. I was the lead electronics teacher at a 200-student camp in the mountains, for kids aged 12 to 17, most of them from low-income families. Every student designed a PCB and etched it themselves. I wrote the curriculum, the chemical safety rules and the budget, and designed [the board we used](slug:camp). Right after that I taught at a five-day STEM camp with the U.S. Embassy, and we showed our FTC robot and CanSat work to the President of Uzbekistan.",
+    "I started with C++ in 6th grade, then LEGO robots (my first sumo robot got horribly humbled at its first competition), then Arduino, then my own circuit boards. I graduate in June 2027 and want to study engineering.",
     "Long term I want to bring FIRST-style competitions to Uzbekistan, and after that TEKNOFEST. Right now only a couple of teams from here compete seriously abroad, and I'd like that to change."
   ],
 
   "modes": [
+    ["Volleyball", "Outside hitter for the school team, all four years of high school."],
     ["Swimming", "Regional champion."],
     ["Karate", "Champion, Samarkand."],
     ["Knife throwing", "National runner-up. It's a precision target sport, I promise."]
   ],
 
   "revisions": [
-    ["2021", "A", "Initial release. Tashkent Presidential School, competitive programming in C++."],
-    ["", "B", "Added LEGO robotics: a sumo robot, a crane, a fidget-spinner factory."],
-    ["", "C", "Ported to Arduino. 1st place at the National Robotics Championship. Started selling CAD models."],
-    ["Summer 2025", "D", "Added STM32, optics and PCB design. Intelligent Software internship."],
-    ["2025–26", "E", "Flight controller from scratch at Unique Dynamic. CAD engineer for NazarX FTC. Led the FIRST Global Challenge team."],
-    ["Summer 2026", "F", "Technocamp: 200 students, CAMP v2 board. U.S. Embassy STEM camp. Showed our work to the President."],
-    ["2026–27", "G", "Current revision. Lead EE for the national Orbita and IREC teams. Organising Haven Tashkent. Teaching at Turin Polytechnic."]
+    ["2021", "A", "Initial release. Presidential School in Tashkent, competitive programming in C++."],
+    ["", "B", "Added LEGO robotics: a sumo robot, a crane, a fidget-spinner factory. Then Arduino."],
+    ["Summer 2023", "C", "First internship at IntellectualSoftware: PCBs and a radio link."],
+    ["2024", "D", "National robot football champion. First Orbita CubeSat, tied for 1st. Second internship at IntellectualSoftware."],
+    ["2024–25", "E", "Started the insect drone and its flight controller at ATOM Smart Solution. Free tours of Tashkent. Second Orbita, 1st place."],
+    ["2025–26", "F", "Second year on the drone. Build Guild PCB workshop. Led the FIRST Global Challenge team."],
+    ["Summer 2026", "G", "Two FTC robots, four podiums. Three PCB camps, about 500 students, CAMP v2 board."],
+    ["Autumn 2026", "H", "Current revision. Third Orbita, two Best Project 1sts. Ran Haven Tashkent. Hardware lead of Uchqun."]
   ],
 
-  "contact": "Email is best: [notazizelse@gmail.com](mailto:notazizelse@gmail.com). If you want to sponsor Haven, need a PCB, or just want to talk flight controllers, write to me. Everything else is on the pins in section 5."
+  "contact": "Email is best: [notazizelse@gmail.com](mailto:notazizelse@gmail.com). If you want to sponsor Haven, need a PCB, or just want to talk flight controllers, write to me. Everything else is on the pins in section 5.",
+
+  "work": [
+    ["ATOM Smart Solution", "2024–26", "Solo drone engineer at an automation and agri-drone company at Turin Polytechnic. Built a drone that releases live beneficial insects over crops: electronics, firmware, CAD and software. STM32 flight controller in 4 PCB revisions, 300 g load, 200 × 200 m by GPS, reload cut from 3 minutes to 30 seconds."],
+    ["IntellectualSoftware", "Summers 2023, 2024", "Hardware intern on a team of five at a contractor that makes training systems for the Ministry of Defense. Designed the PCBs for a laser rifle trainer and its 1.7 m drop targets, wrote the 5 km LoRa link and aligned the lasers. The system design was the company's. About 100 recruits a week train on it."],
+    ["Orbita", "2024–26", "Electronics and all the code for three CubeSats that carried live animals to the stratosphere. Teammates ran the biology. [More on the Orbita page](slug:orbita)."],
+    ["Hack Club Tashkent", "2026", "Lead organiser of [Haven](slug:haven), a game jam for 120+ people. In April I ran a Build Guild workshop where we took a laptop apart and 10 teenagers made their first PCB."],
+    ["FIRST Tech Challenge", "May–Aug 2026", "CAD designer for Reckless #25444 and NazarX #34241: turret, intake, shooter and gears, CNC-cut and 3D-printed. NazarX went from about 20th to the top 5."],
+    ["PCB camps", "Jul–Aug 2026", "Lead PCB instructor at TechnoCamp, AUT Maker Camp and the Small Satellite Bootcamp. About 500 teenagers designed [my CubeSat board](slug:camp) in KiCad, and 200 of them etched theirs by hand in 5 days. I wrote the curriculum and ran a $10k parts budget."],
+    ["Uchqun", "2026–now", "Hardware lead of a free platform that teaches engineering from zero. 10 PCBs, including [an Uno-style dev board](slug:uchqun) that's in production."],
+    ["Tashkent tours", "Summer 2025", "Free tours of Chorsu Bazaar, its food stalls and the metro, in English and Russian. About 100 visitors from 30 countries in 10 weekends."],
+    ["CAD on the side", "ongoing", "A jet engine in SolidWorks with a small printed version, a car fender reverse-engineered from a 3D scan (about $100 for that one), and models on Cults3D. Nobody bought my Harry Potter model, smh."]
+  ]
 }

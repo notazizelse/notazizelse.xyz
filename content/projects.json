@@ -6,9 +6,9 @@
       "title": "CAMP v2",
       "year": "2026",
       "status": "rev B manufactured",
-      "short": "The board 200 students built at Technocamp: an Arduino Nano CubeSat payload computer, all through-hole.",
+      "short": "The board I taught about 500 teenagers with: an Arduino Nano CubeSat payload computer, all through-hole.",
       "lead": [
-        "CAMP v2 is the board I designed for the electronics class at Technocamp 2026. It's an 80 × 80 mm carrier for an Arduino Nano that reads temperature, humidity and carbon monoxide, shows them on a small screen and sends them over USB. That's the same job the payload computer of a real CubeSat does.",
+        "CAMP v2 is the board I designed for TechnoCamp 2026 and used at three PCB camps that summer. It's an 80 × 80 mm carrier for an Arduino Nano that reads temperature, humidity and carbon monoxide, shows them on a small screen and sends them over USB. That's the same job the payload computer of a real CubeSat does.",
         "Every part is through-hole, so a 12-year-old can solder it with a normal iron and no magnifying glass. The board has no chips of its own. The Nano does the thinking, and the board gives it clean wiring, the right resistors in the right places, and connectors that only fit one way."
       ],
       "repo": "notazizelse/camp",
@@ -42,13 +42,17 @@
         [
           "Made for",
           "Technocamp 2026, Robotics & Engineering Association, Turin Polytechnic University in Tashkent"
+        ],
+        [
+          "Taught to",
+          "About 500 students at three camps in July and August 2026"
         ]
       ],
       "body": [
         {
           "h": "Why I made it",
           "p": [
-            "At Technocamp I taught 200 students aged 12 to 17 to design PCBs and etch them with chemicals in a camp in the mountains. They needed a board that does something real, that a beginner can assemble, and that still teaches proper wiring. Loose sensor modules on a breadboard fall apart, so this board turns them into one instrument."
+            "At TechnoCamp I taught 200 students aged 12 to 17 to design a PCB in KiCad and etch it by hand, in 5 days, at a camp in the mountains. I used the same board at AUT Maker Camp and the Small Satellite Bootcamp. It had to do something real, be simple enough for a beginner to assemble, and still teach proper wiring. Loose sensor modules on a breadboard fall apart, so this board turns them into one instrument."
           ]
         },
         {
@@ -368,11 +372,11 @@
       "slug": "haven",
       "title": "Haven Tashkent",
       "year": "2026",
-      "status": "14–15 November",
-      "short": "A free two-day game jam for teenagers in Tashkent that I'm organising.",
+      "status": "14–15 Nov, done",
+      "short": "A free two-day game jam I ran for teenagers in Tashkent: 120+ people, 16 games.",
       "lead": [
-        "Hack Club Haven is about 200 game jams in about 200 cities, all run by high schoolers on the same weekend. Teenagers aged 13 to 18 get two days to build a game and publish it on itch.io with the code on GitHub. It's free.",
-        "I'm the lead organiser of the Tashkent one, on 14–15 November 2026. We're a team of 14."
+        "Hack Club Haven is about 200 game jams in about 200 cities, all run by high schoolers. Teenagers aged 13 to 18 get two days to build a game and publish it on itch.io with the code on GitHub. It's free.",
+        "I was the lead organiser of the Tashkent one, on 14–15 November 2026, with 20 organisers and 10 volunteers. More than 120 people came and every team shipped: 16 games."
       ],
       "cover": {
         "src": "C:/Users/admin/Documents/projects/personal/haven-tashkent-team/social-media/profile-pictures/haven-tashkent-youtube-banner-2560x1440.png",
@@ -389,33 +393,41 @@
           "Ages 13–18, free"
         ],
         [
+          "Turnout",
+          "200+ sign-ups, 120+ people in the room"
+        ],
+        [
+          "Games",
+          "16, a 100% ship rate"
+        ],
+        [
           "Team",
-          "14 organisers"
+          "20 organisers, 10 volunteers"
+        ],
+        [
+          "Raised",
+          "$2k from 8 sponsors, and $5k+ in prizes"
         ],
         [
           "Sponsors",
-          "PCBWay, Aseprite, .xyz"
+          "Including PCBWay, Aseprite, .xyz"
         ],
         [
           "Partners",
           "Technovation Girls, REA"
-        ],
-        [
-          "Goal",
-          "About 180 signups and 100 people in the room"
         ]
       ],
       "body": [
         {
-          "h": "What I do",
+          "h": "What I did",
           "p": [
-            "I run the team, the venue search, sponsors and workshops. So far that's 85 personalised sponsor emails, a proposal kit for 70 sponsors in Uzbek, Russian and English, and three sponsors on board. Every organiser also had to ship their own small game first. Mine is [Jumpio](slug:jumpio)."
+            "I planned it from August and ran the team, the venue, the sponsors and the workshops. Every organiser also had to ship their own small game first. Mine is [Jumpio](slug:jumpio)."
           ]
         },
         {
           "h": "Things I built for it",
           "list": [
-            "[Haven Hub](slug:haven-hub), the team hub we run the whole event on. It's live at [haventash.xyz](https://haventash.xyz).",
+            "[Haven Hub](slug:haven-hub), the team hub we ran the whole event on. It's live at [haventash.xyz](https://haventash.xyz).",
             "A [Telegram registration bot](slug:haven-bot) in three languages, with referrals and a leaderboard.",
             "Die-cut [PCB name badges](slug:badges), made by PCBWay.",
             "The posters, flyers and profile pictures below, drawn by my own Python scripts instead of an image generator."
@@ -456,6 +468,10 @@
       ],
       "links": [
         {
+          "label": "Haven Tashkent on Hack Club",
+          "url": "https://haven.hackclub.com/tashkent"
+        },
+        {
           "label": "haventash.xyz",
           "url": "https://haventash.xyz"
         },
@@ -473,27 +489,27 @@
         }
       ],
       "credit": "The Haven logo and hedgehog are Hack Club's.",
-      "stage": 3,
+      "stage": 5,
       "flow": [
         [
           "money",
-          "PCBWay, Aseprite, .xyz"
+          "$2k, 8 sponsors"
         ],
         [
           "people",
-          "team of 14"
+          "20 organisers, 10 volunteers"
         ],
         [
-          "place",
-          "venue + workshops"
+          "sign-ups",
+          "200+"
         ],
         [
           "event",
-          "2 days, 14–15 Nov"
+          "120+ people, 2 days"
         ],
         [
           "result",
-          "games on itch.io"
+          "16 games"
         ]
       ],
       "repo": "notazizelse/haven-tashkent-team"
@@ -805,37 +821,49 @@
     },
     {
       "slug": "orbita",
-      "title": "Orbita CanSat & IREC",
-      "year": "2026–27",
-      "status": "in progress",
-      "short": "My season as lead electronics engineer for the national CanSat and rocketry teams.",
+      "title": "Orbita CubeSats",
+      "flow_title": "SnailPulse",
+      "year": "2024–26",
+      "status": "3 seasons flown",
+      "short": "Three CubeSats with live animals on board, flown to the stratosphere. I did the electronics and all the code.",
       "lead": [
-        "I was selected as lead electronics engineer for Uzbekistan's national team at the International Space Tournament \"Orbita\", where teams build a 3U CubeSat around a supplied kit, add their own payload, and fly it to the stratosphere on a balloon. I'm also on our IREC rocketry team, working on thrust control.",
-        "Our Orbita team won internationally last year, before I joined. That one is theirs. I'm the new lead."
+        "Orbita is an international space tournament where national teams build a small satellite and fly it to the stratosphere on a balloon. I'm the electronics and software lead of Uzbekistan's team. I designed the electronics and wrote the flight and ground software for three biology CubeSats. Teammates ran the biology.",
+        "We tied for 1st in 2024, won in 2025, and took two 1st places for Best Project in 2026."
       ],
       "facts": [
         [
-          "Competition",
-          "International Space Tournament \"Orbita\""
+          "2024",
+          "Yekaterinburg, 27 May–1 June. 1st of 4 nations (tied)"
         ],
         [
-          "Format",
-          "3U CubeSat, flown on a stratospheric balloon"
+          "2025",
+          "Moscow, 19–25 August. 1st of 4 nations"
+        ],
+        [
+          "2026",
+          "Moscow, 27 October–1 November. Two 1st places for Best Project"
         ],
         [
           "My role",
-          "Lead electronics engineer, via NazarX"
+          "Electronics and software lead: PCB, firmware, ground station"
         ],
         [
-          "Also",
-          "IREC rocketry: thrust-control electronics"
+          "Passengers",
+          "Live animals, including snails and leeches"
+        ],
+        [
+          "Format",
+          "3U CubeSat on a stratospheric balloon"
         ]
       ],
       "body": [
         {
-          "h": "So far",
-          "p": [
-            "The season has just started. Before drawing anything I wrote research: a playbook on how Orbita works, a technician's study of possible missions, and a study on using the camera as a real instrument instead of a photo taker. Together they go through dozens of mission ideas, what's actually new, and how each would be built. They're below in full. The flight PCB is what I'm drawing now."
+          "h": "SnailPulse, the 2026 satellite",
+          "list": [
+            "Built to read the heartbeats of two live snails during the flight, through their shells.",
+            "Snail 1 has an infrared sensor and my analog amplifier (gain of 101). Snail 2 has a MAX30100 optical pulse sensor.",
+            "The flight controller, an STM32H750, finds the beats and radios them down over LoRa. A ground screen in the browser shows every sensor live.",
+            "The board couldn't be manufactured in time, so we flew the same circuit on hand-soldered perfboard."
           ]
         }
       ],
@@ -888,7 +916,7 @@
       ],
       "links": [
         {
-          "label": "2026 research on GitHub",
+          "label": "SnailPulse on GitHub",
           "url": "https://github.com/notazizelse/Orbita26"
         },
         {
@@ -897,34 +925,52 @@
         }
       ],
       "cover": {
-        "src": "static/art/orbita.svg",
-        "alt": "Technical drawing of a 3U CubeSat, 100 by 100 by 300 mm, with solar cells and a payload window",
-        "caption": "The 3U CubeSat format we build for, drawn like an engineering sheet."
+        "src": "C:/Users/admin/Documents/projects/pcb/orbita26/docs/3d/snailpulse_3d_iso.png",
+        "alt": "3D render of the SnailPulse payload board with two DIP chips, trimmers and white connectors",
+        "caption": "SnailPulse, the 2026 payload board, as a concept render. The one that flew was perfboard."
       },
-      "stage": 2,
+      "stage": 5,
       "flow": [
         [
-          "research",
-          "playbook + 2 studies"
+          "passenger",
+          "2 live snails"
         ],
         [
-          "mission",
-          "pick the payload"
+          "sense",
+          "IR + optical pulse"
         ],
         [
-          "hardware",
-          "flight PCB"
+          "compute",
+          "STM32H750"
         ],
         [
-          "integration",
-          "3U CubeSat kit"
+          "radio",
+          "LoRa"
         ],
         [
-          "flight",
-          "stratospheric balloon"
+          "ground",
+          "live screen + logs"
         ]
       ],
-      "repo": "notazizelse/Orbita26"
+      "repo": "notazizelse/Orbita26",
+      "gallery": [
+        {
+          "src": "C:/Users/admin/Documents/projects/pcb/orbita26/docs/images/schematic_full.png",
+          "alt": "SnailPulse schematic, rev B",
+          "caption": "SnailPulse schematic, rev B",
+          "full": true
+        },
+        {
+          "src": "C:/Users/admin/Documents/projects/pcb/orbita26/docs/images/A_heartbeat_amp.png",
+          "alt": "Heartbeat amplifier schematic",
+          "caption": "The heartbeat amplifier"
+        },
+        {
+          "src": "static/art/orbita.svg",
+          "alt": "Technical drawing of a 3U CubeSat, 100 by 100 by 300 mm",
+          "caption": "The 3U CubeSat format"
+        }
+      ]
     },
     {
       "slug": "wit",
@@ -1168,7 +1214,7 @@
         {
           "h": "First decision",
           "p": [
-            "A separate 4-in-1 ESC stack, or the ESCs on the flight controller (AIO)? For drones that get thrown away, fewer boards and fewer connectors usually wins. At Unique Dynamic I wrote a flight controller's firmware from zero. This time I'm using Betaflight so the effort goes into the hardware."
+            "A separate 4-in-1 ESC stack, or the ESCs on the flight controller (AIO)? For drones that get thrown away, fewer boards and fewer connectors usually wins. At ATOM Smart Solution I wrote a flight controller's firmware from zero. This time I'm using Betaflight so the effort goes into the hardware."
           ]
         }
       ],
@@ -1684,6 +1730,51 @@
         {
           "label": "GitHub",
           "url": "https://github.com/notazizelse/STM32_homebrew_fix_script_for_mac"
+        }
+      ],
+      "stage": 4
+    },
+    {
+      "slug": "uchqun",
+      "small": true,
+      "title": "Uchqun boards",
+      "year": "2026",
+      "status": "in production",
+      "short": "PCBs for a free engineering-from-zero platform with 2,000 learners, including an Uno-style dev board.",
+      "lead": [
+        "[Uchqun](https://uchqun.app) is a free platform by the Robotics & Engineering Association that teaches engineering from zero. I'm the hardware lead and design all of its PCBs, 10 so far.",
+        "The main one is an Uno-style dev board with a motion sensor, a barometer and a temperature sensor already on it. It costs 37% less than imported boards."
+      ],
+      "facts": [
+        [
+          "My role",
+          "Hardware lead: all PCBs"
+        ],
+        [
+          "Boards",
+          "10 designed"
+        ],
+        [
+          "Dev board",
+          "Uno-style, with IMU, barometer and temperature sensor"
+        ],
+        [
+          "Price",
+          "37% cheaper than imports"
+        ],
+        [
+          "Used by",
+          "2,000 learners on the platform"
+        ],
+        [
+          "Status",
+          "In production"
+        ]
+      ],
+      "links": [
+        {
+          "label": "uchqun.app",
+          "url": "https://uchqun.app"
         }
       ],
       "stage": 4

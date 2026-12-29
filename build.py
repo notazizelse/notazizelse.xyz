@@ -4,6 +4,9 @@
     python build.py            production build -> dist/public   (links use https://<slug>.notazizelse.xyz)
     python build.py --dev      local build                        (links use http://<slug>.localhost:8795)
     python build.py --bundle   production build + dist/bundle.tgz for deploy/deploy.ps1
+    python build.py --base DIR --only a,b
+                               rebuild the home page and projects a and b, and copy every other project from DIR
+                               (a copy of ~/site/public). For a computer that doesn't have every project's files.
 
 Output (what ~/site/public looks like on the server):
     apex/                 notazizelse.xyz: the "datasheet"
@@ -29,6 +32,7 @@ CONTENT = ROOT / "content"
 STATIC = ROOT / "static"
 CACHE = ROOT / ".cache" / "img"
 DIST = ROOT / "dist"
+BASE = None   # --base: a copy of the live site
 PUBLIC = DIST / "public"
 SLUG_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$")
 FONTS = ("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600"
@@ -39,12 +43,32 @@ esc = html.escape
 ASSET_V = hashlib.sha1((STATIC / "styles.css").read_bytes() + (STATIC / "site.js").read_bytes()).hexdigest()[:10]
 
 
+def load(name):
+    """Read a content file. On a computer without the C:/ folders, content/paths.json says where they are."""
+    data = json.loads((CONTENT / name).read_text(encoding="utf-8"))
+    if Path("C:/Users/admin").exists():
+        return data
+    paths = json.loads((CONTENT / "paths.json").read_text(encoding="utf-8"))
+
+    def fix(v):
+        if isinstance(v, dict):
+            return {k: fix(x) for k, x in v.items()}
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        if isinstance(v, str) and v.startswith("C:/"):
+            for old, new in paths.items():
+                if v == old or v.startswith(old if old.endswith("_") else old + "/"):
+                    return (ROOT / (new + v[len(old):])).resolve().as_posix()
+        return v
+    return fix(data)
+
+
 class Site:
     def __init__(self, dev):
         self.scheme = "http" if dev else "https"
         self.domain = "localhost:8795" if dev else "notazizelse.xyz"
-        self.data = json.loads((CONTENT / "site.json").read_text(encoding="utf-8"))
-        self.projects = json.loads((CONTENT / "projects.json").read_text(encoding="utf-8"))["projects"]
+        self.data = load("site.json")
+        self.projects = load("projects.json")["projects"]
         seen = set()
         for i, p in enumerate(self.projects, 1):
             if not SLUG_RE.match(p["slug"]) or p["slug"] in seen or p["slug"] == "www":
@@ -322,7 +346,7 @@ def schematic_svg(site):
     o.append(f'<path d="M590 104H610M594 109H606M598 114H602" stroke="{c["text"]}" stroke-width="2"/>')
     o.append(f'<path d="M450 340V380" stroke="{c["body"]}" stroke-width="2"/><text x="456" y="356" font-size="11" fill="{c["pinnum"]}">6</text>')
     o.append(f'<path d="M438 380H462M443 386H457M448 392H452" stroke="{c["text"]}" stroke-width="2"/>')
-    o.append(f'<text x="882" y="418" text-anchor="end" font-size="11" fill="#5d594f">File: now.kicad_sch · Rev G</text>')
+    o.append(f'<text x="882" y="418" text-anchor="end" font-size="11" fill="#5d594f">File: now.kicad_sch · Rev H</text>')
     o.append("</svg>")
     return "".join(o)
 
@@ -409,6 +433,9 @@ def render_home(site, out):
     blocks = "".join(f'<li><span class="y">{esc(b[0])}</span><span class="t">{esc(b[1])}</span></li>' for b in d["blocks"])
     modes = "".join(f"<dt>{esc(m[0])}</dt><dd>{esc(m[1])}</dd>" for m in d["modes"])
 
+    work = table("7-1", "What I've worked on", ["Block", "When", "Function"],
+                 [[f"<b>{esc(w[0])}</b>", esc(w[1]), inline(site, w[2])] for w in d["work"]], raw=True)
+
     main = [p for p in site.projects if not p.get("small")]
     small = [p for p in site.projects if p.get("small")]
     cards = ""
@@ -477,14 +504,14 @@ def render_home(site, out):
 {pagebreak(site, 4)}
 {h2("7", "Detailed Description", "detailed")}
 <div class="overview">
-  <div>{h3("7.1", "Overview")}{paras(site, d['about'][:2])}</div>
+  <div>{h3("7.1", "Overview")}{paras(site, d['about'])}</div>
   <figure class="fig">{photo_html}<figcaption><b>Figure 7-1.</b>{esc(d['photo']['caption'])}</figcaption></figure>
 </div>
 {h3("7.2", "Functional Block Diagram")}
 <ol class="blocks">{blocks}</ol>
 <p class="figcap" style="text-align:center;font-size:14px"><b style="font-family:var(--pixel);font-weight:400;color:var(--mask)">Figure 7-2.</b> Functional block diagram (in order of when each block was added)</p>
 {h3("7.3", "Feature Description")}
-<div class="an-body">{paras(site, d['about'][2:])}</div>
+{work}
 {h3("7.4", "Device Functional Modes")}
 <dl class="modes">{modes}</dl>
 
@@ -535,6 +562,11 @@ def doc_src(p, doc):
     if s.is_absolute():
         return s
     return Path(p["root"]) / s if p.get("root") else ROOT / s
+
+
+def live_doc(p, doc):
+    """The page this doc already has on the live site, used when its source isn't on this computer."""
+    return BASE / "p" / p["slug"] / "docs" / doc["name"] / "index.html" if BASE else Path("no-base")
 
 
 def an_left(site, p):
@@ -607,7 +639,7 @@ def render_project(site, p, out):
     doc_map = {}   # source path -> doc page name, so docs can link to each other
     for doc in p.get("docs", []):
         src = doc_src(p, doc).resolve()
-        if not src.exists():
+        if not src.exists() and not live_doc(p, doc).exists():
             sys.exit(f"missing doc: {src}")
         doc_map[str(src)] = doc["name"]
 
@@ -659,7 +691,7 @@ def render_project(site, p, out):
         blocks = "".join(f'<li><span class="y">{esc(a)}</span><span class="t">{esc(b)}</span></li>' for a, b in p["flow"])
         parts.append(h2(str(sec), "Functional Block Diagram"))
         parts.append(f'<figure class="fig flow"><ol class="blocks">{blocks}</ol>'
-                     f'<figcaption><b>Figure {fig_n}.</b>How {esc(p["title"])} works, left to right</figcaption></figure>')
+                     f'<figcaption><b>Figure {fig_n}.</b>How {esc(p.get("flow_title", p["title"]))} works, left to right</figcaption></figure>')
 
     if p.get("app") and p["app"].get("embed"):
         a = p["app"]
@@ -768,6 +800,10 @@ def render_project(site, p, out):
 
 def render_doc(site, p, doc, out, doc_map):
     src = doc_src(p, doc)
+    if not src.exists():
+        print(f"note: kept the live copy of {p['slug']}/docs/{doc['name']} (no source here)")
+        shutil.copytree(live_doc(p, doc).parent, out / "docs" / doc["name"], ignore=shutil.ignore_patterns("*.gz"))
+        return
     repo = doc.get("repo", p.get("repo"))
     root = doc.get("root", p.get("root"))
     private = p.get("private", False)
@@ -850,14 +886,23 @@ def bundle():
 
 
 def main():
+    global BASE
     ap = argparse.ArgumentParser()
     ap.add_argument("--dev", action="store_true", help="links point at *.localhost:8795")
     ap.add_argument("--bundle", action="store_true", help="also write dist/bundle.tgz")
+    ap.add_argument("--base", type=Path, help="a copy of the live public/ folder to take unchanged projects from")
+    ap.add_argument("--only", default="", help="with --base: the projects to rebuild, separated by commas")
     args = ap.parse_args()
+    only = {s for s in args.only.split(",") if s}
+    if bool(args.base) != bool(only):
+        sys.exit("--base and --only go together")
+    BASE = args.base
     if args.dev and args.bundle:
         sys.exit("--bundle is for production builds only")
 
     site = Site(dev=args.dev)
+    if only - set(site.by_slug):
+        sys.exit(f"unknown project in --only: {', '.join(sorted(only - set(site.by_slug)))}")
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)
     apex = PUBLIC / "apex"
@@ -868,6 +913,9 @@ def main():
     roots = [(apex, [apex / "index.html"])]
     for p in site.projects:
         out = PUBLIC / "p" / p["slug"]
+        if only and p["slug"] not in only:
+            shutil.copytree(args.base / "p" / p["slug"], out, ignore=shutil.ignore_patterns("*.gz"))
+            continue
         write_static(out / "static", with_js=True)
         render_project(site, p, out)
         roots.append((out, [out / "index.html"] + sorted((out / "docs").glob("*/index.html"))))

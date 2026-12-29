@@ -6,8 +6,9 @@ My personal site, laid out like a component datasheet (part number AZB-12). The 
 
 | Path | What it is |
 |---|---|
-| `content/site.json` | Home page text: intro, now, story, work, results, contact |
+| `content/site.json` | Home page text: intro, now, work, results, contact |
 | `content/projects.json` | One entry per project. Each one becomes `<slug>.notazizelse.xyz` |
+| `content/paths.json` | Where the `C:/` project folders are on a computer that keeps them somewhere else |
 | `content/repos/` | READMEs of GitHub-only projects, fetched by `tools/fetch_readmes.py` |
 | `content/shots/` | Screenshots of apps that had none |
 | `build.py` | Builds everything into `dist/public` (Python, Pillow, Markdown) |
@@ -41,6 +42,13 @@ python server/server.py --root dist/public --domain localhost --port 8795
 ```
 
 Put the SSH target (`user@host`) in `deploy\target.txt`, which is ignored by git. Another option is to set `NOTAZIZELSE_SSH`.
+
+On a computer that doesn't have every project's files, copy the live site down and rebuild only what changed:
+
+```bash
+rsync -a user@host:site/public/ live/
+python build.py --bundle --base live --only orbita,haven
+```
 
 To add a project, add an entry to `content/projects.json` and deploy. The `*.notazizelse.xyz` wildcard record already points at this site's tunnel, so there's no DNS step. A project that needs its own backend runs as its own process with its own tunnel. Its specific DNS record wins over the wildcard. For example, glasses4dyslexic is live at its own subdomain, and its write-up is at `glasses.notazizelse.xyz`.
 
